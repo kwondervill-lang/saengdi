@@ -1,6 +1,7 @@
 import { jsPDF } from 'jspdf';
 import html2canvas from 'html2canvas';
 import { CounselingReport } from '../types';
+import { OFFICIAL_LOGO_DATA_URI } from './brandLogo';
 
 /**
  * Downloads a clean formatted text report file (.txt)
@@ -138,7 +139,7 @@ function buildReportHtml(report: CounselingReport, customLogoUrl?: string | null
       ? '중학교'
       : '고등학교';
 
-  const logoSrc = customLogoUrl || '/saengdi_logo.svg';
+  const logoSrc = customLogoUrl || OFFICIAL_LOGO_DATA_URI;
 
   return `<!DOCTYPE html>
 <html lang="ko">
@@ -176,8 +177,11 @@ function buildReportHtml(report: CounselingReport, customLogoUrl?: string | null
     th, td { border: 1px solid #cbd5e1; padding: 10px; text-align: center; }
     th { background: #f1f5f9; font-weight: bold; }
     .footer { margin-top: 40px; padding-top: 20px; border-top: 2px solid #e2e8f0; text-align: center; font-size: 12px; color: #64748b; }
+    @page {
+      margin: 0;
+    }
     @media print {
-      body { background: #fff; padding: 0; }
+      body { background: #fff; padding: 12mm 14mm; }
       .container { box-shadow: none; border: none; padding: 0; }
     }
   </style>
@@ -187,7 +191,7 @@ function buildReportHtml(report: CounselingReport, customLogoUrl?: string | null
     <div class="header">
       <div class="brand-bar">
         <div style="display: flex; align-items: center; gap: 12px;">
-          <img src="${logoSrc}" onerror="this.src='/saengdi_logo.svg'" alt="리포트 로고" class="brand-logo-img" />
+          <img src="${logoSrc}" alt="리포트 로고" class="brand-logo-img" draggable="false" />
         </div>
         <div>
           <span class="tag">생디 공식 정밀진단 리포트</span>

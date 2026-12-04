@@ -315,6 +315,7 @@ export const TestImageUploader: React.FC<TestImageUploaderProps> = ({
                     <img
                       src={item.previewUrl || `data:${item.mimeType};base64,${item.data}`}
                       alt={item.name}
+                      draggable={false}
                       className="w-full h-full object-cover"
                     />
                     <div className="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition flex items-center justify-center text-white">
@@ -427,6 +428,7 @@ export const TestImageUploader: React.FC<TestImageUploaderProps> = ({
               <img
                 src={selectedPreview.previewUrl || `data:${selectedPreview.mimeType};base64,${selectedPreview.data}`}
                 alt={selectedPreview.name}
+                draggable={false}
                 className="max-h-[65vh] w-auto object-contain"
               />
             </div>

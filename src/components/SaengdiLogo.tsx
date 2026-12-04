@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { OFFICIAL_LOGO_DATA_URI } from '../utils/brandLogo';
 
 interface SaengdiLogoProps {
   className?: string;
@@ -20,22 +21,21 @@ export const SaengdiLogo: React.FC<SaengdiLogoProps> = ({
     lg: 'h-14 sm:h-16',
   }[size];
 
-  // If customLogoUrl is provided, use it directly
-  // Default to pure vector SVG without English 'Saengdi'
-  const [imgSrc, setImgSrc] = useState<string>(customLogoUrl || '/saengdi_logo.svg');
+  // Use embedded data URI so no hosting domain or server asset URL is exposed
+  const [imgSrc, setImgSrc] = useState<string>(customLogoUrl || OFFICIAL_LOGO_DATA_URI);
 
   // React to customLogoUrl change
   React.useEffect(() => {
     if (customLogoUrl) {
       setImgSrc(customLogoUrl);
     } else {
-      setImgSrc('/saengdi_logo.svg');
+      setImgSrc(OFFICIAL_LOGO_DATA_URI);
     }
   }, [customLogoUrl]);
 
   const handleError = () => {
-    if (imgSrc !== '/saengdi_logo.svg') {
-      setImgSrc('/saengdi_logo.svg');
+    if (imgSrc !== OFFICIAL_LOGO_DATA_URI) {
+      setImgSrc(OFFICIAL_LOGO_DATA_URI);
     }
   };
 
@@ -45,7 +45,8 @@ export const SaengdiLogo: React.FC<SaengdiLogoProps> = ({
         src={imgSrc}
         onError={handleError}
         alt="생디 - 학생부를 디자인하다 | AI 기반 학생부 디자인 플랫폼"
-        className={`${heightClasses} w-auto object-contain max-w-full`}
+        className={`${heightClasses} w-auto object-contain max-w-full pointer-events-none`}
+        draggable={false}
         crossOrigin="anonymous"
       />
     </div>

@@ -4,6 +4,7 @@ import { StudentInputForm } from './components/StudentInputForm';
 import { CounselingReportView } from './components/CounselingReportView';
 import { StudentInput, CounselingReport, SubjectKey } from './types';
 import { generateCounselingReport } from './utils/reportGenerator';
+import { initDomainProtection } from './utils/urlProtection';
 import { SAMPLE_PRESETS } from './data/careerDatabase';
 import { Sparkles, AlertCircle } from 'lucide-react';
 
@@ -83,6 +84,11 @@ export default function App() {
   const handlePrint = () => {
     window.print();
   };
+
+  // Block new-window opening, right-click frame menu, asset dragging, and view-source shortcuts
+  useEffect(() => {
+    return initDomainProtection();
+  }, []);
 
   // Notify parent window (e.g. WordPress iframe) of height & report status
   useEffect(() => {
@@ -181,7 +187,7 @@ export default function App() {
               생디 — 학생부를 디자인하다
             </p>
             <p className="mt-0.5 text-slate-500">
-              AI 기반 진로진학 정밀진단 및 1·2·3순위 고교 유형 맞춤 리포트 플랫폼 | <a href="https://www.sangdi.net" target="_blank" rel="noopener noreferrer" className="text-indigo-600 hover:underline">www.sangdi.net</a>
+              AI 기반 진로진학 정밀진단 및 1·2·3순위 고교 유형 맞춤 리포트 플랫폼 | <span className="text-indigo-600 font-semibold">www.sangdi.net</span>
             </p>
           </div>
           <p className="text-slate-400 text-right sm:text-left">
